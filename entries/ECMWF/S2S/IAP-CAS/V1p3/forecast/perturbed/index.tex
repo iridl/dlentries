@@ -23,26 +23,12 @@ grid:
 /standard_name (forecast_reference_time) def
 4 May 2021 julian_day 01 Jan 1960 julian_day sub
 1.0
-systemtime
-(%d %b %Y) 12 strftime interp julian_day
+20 Aug 2024 julian_day
 01 Jan 1960 julian_day sub
 /pointwidth 0. def
 /defaultvalue { last } def
 :grid
 
-S {(/Data/data25/ECMWF/S2S/IAP-CAS/REL/PF/iap-cas_rel_pf_da_sfc%Y%m%d%Y%m%d[S].grb) [ S ]
-} removeextrausing
-/expires
-  S last
-    1 add
-    cvsunits nip interp exch
-      0.5 add
-      3 -1 roll
-      ymd2systemtime
-    nip
-def
-name exch def
-/expires S  .expires def
 
 % a lead grid for instantaneous values, starting from 1
 grid:
