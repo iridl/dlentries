@@ -314,7 +314,7 @@ sub getdatafilesdirect (&@) {
     $res = $ua->request($req);	
     
     $listing=$res->content;
-    print $res->code,' ', $res->message,$listing;
+    print $res->code,' ', $res->message,"\n",$listing;
     # non proxy version of the loop
     for (parse_dir($listing)) {	#parse directory listing to get filenames
 

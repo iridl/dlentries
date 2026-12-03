@@ -65,8 +65,7 @@ if(-d $checkdir){
       exit;
     }
 
-    @newfilestest = getdatafilesdirect("ftp://ftp.chc.ucsb.edu/pub/org/chc/products/CHIRPS-2.0/global_daily/tifs/p25/$yrprevmon/",qr/chirps-v2.0.$yrprevmon.$monprevmon.01.tif*/);
-#   @newfiles = system("wget -N ftp://ftp.chc.ucsb.edu/pub/org/chc/products/CHIRPS-2.0/global_daily/tifs/p25/$yrprevmon/chirps-v2.0.$yrprevmon.$monprevmon.*.tif*");
+    @newfilestest = getdatafilesdirect("ftp://ftp.chc.ucsb.edu/products/CHIRPS/v2.0/global_daily/tifs/p25/$yrprevmon/",qr/chirps-v2.0.$yrprevmon.$monprevmon.01.tif*/);
 
     if(@newfilestest) {
         foreach $fil (@newfilestest) {
@@ -78,15 +77,12 @@ if(-d $checkdir){
 
     if($ct == 1) {
         print "File for the first day of $monprevmon is available.  Continue downloading.\n";
-        @newfiles = getdatafilesdirect("ftp://ftp.chc.ucsb.edu/pub/org/chc/products/CHIRPS-2.0/global_daily/tifs/p25/$yrprevmon/",qr/chirps-v2.0.$yrprevmon.$monprevmon.\d\d.tif*/);
+        @newfiles = getdatafilesdirect("ftp://ftp.chc.ucsb.edu/products/CHIRPS/v2.0/global_daily/tifs/p25/$yrprevmon/",qr/chirps-v2.0.$yrprevmon.$monprevmon.\d\d.tif*/);
         print "downloaded $#newfiles\n";
     } else { 
         print "No files available for download; stop trying for now\n";
     }
 
 }
-
-#getdatafiles("ftp://ftp.chc.ucsb.edu/pub/org/chc/products/CHIRPS-2.0/global_daily/tifs/p25/2017/",qr/chirps-v2.0.2017.06.\d\d.tif.gz/);
-#getdatafiles("ftp://ftp.chc.ucsb.edu/pub/org/chc/products/CHIRPS-2.0/global_daily/tifs/p25/2017/",qr/chirps-v2.0.2017.06.\d\d.tif/);
 
 exit;

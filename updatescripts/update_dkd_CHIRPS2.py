@@ -9,7 +9,7 @@ DEST_DIR = Path(
     f'{uu.previous_month(iter=1).strftime("%Y")}'
 )
 DEST_DIR.mkdir(mode=uu.DIR_MODE, parents=True, exist_ok=True)
-URL_PATH = "ftp://ftp.chc.ucsb.edu/pub/org/chc/products/CHIRPS-2.0/global_dekad/tifs"
+URL_PATH = "ftp://ftp.chc.ucsb.edu/products/CHIRPS/v2.0/global_dekad/tifs"
 FILE_NAME = "chirps-v2.0."
 for dekad in range(1, 4):
     #Files are issued monthly by batch of 3 dekads of the previous month

@@ -47,7 +47,7 @@ else {
 if(-d $checkdir){
     chdir($mydir) or die "Couldn't change local directory! (1)\n";
 
- @newfiles = getdatafilesdirect("ftp://ftp.chc.ucsb.edu/pub/org/chc/products/CHIRP/daily/$yrprevmon/",qr/chirp.$yrprevmon.$monprevmon.\d\d.tif*/);
+ @newfiles = getdatafilesdirect("ftp://ftp.chc.ucsb.edu/products/CHIRP/v2.0/daily/$yrprevmon/",qr/chirp.$yrprevmon.$monprevmon.\d\d.tif*/);
  print "downloaded $#newfiles\n";
 
 }
@@ -71,12 +71,9 @@ if(-d $checkdir1){
     chdir($mydir1) or die "Couldn't change local directory! (1)\n";
 
 
- @newfiles1 = getdatafilesdirect("ftp://ftp.chc.ucsb.edu/pub/org/chc/products/CHIRP/daily/$curyr/",qr/chirp.$curyr.$curmon.\d\d.tif*/);
+ @newfiles1 = getdatafilesdirect("ftp://ftp.chc.ucsb.edu/products/CHIRP/v2.0/daily/$curyr/",qr/chirp.$curyr.$curmon.\d\d.tif*/);
  print "downloaded $#newfiles1\n";
 
 }
-
-#getdatafiles("ftp://ftp.chc.ucsb.edu/pub/org/chc/products/CHIRP/daily/2017/",qr/chirp.2017.06.\d\d.tif.gz/);
-#getdatafiles("ftp://ftp.chc.ucsb.edu/pub/org/chc/products/CHIRP/daily/2017/",qr/chirp.2017.06.\d\d.tif/);
 
 exit;

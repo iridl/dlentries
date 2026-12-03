@@ -27,12 +27,12 @@ chomp $yrprevmon;
 print "$monprevmon\n";
 print "$yrprevmon\n";
 
- @newfiles = getdatafiles("ftp://ftp.chc.ucsb.edu/pub/org/chc/products/CHIRPS-2.0/global_monthly/tifs/",qr/chirps-v2.0.$yrprevmon.$monprevmon.tif.gz/);
+ @newfiles = getdatafiles("ftp://ftp.chc.ucsb.edu/products/CHIRPS/v2.0/global_monthly/tifs/",qr/chirps-v2.0.$yrprevmon.$monprevmon.tif.gz/);
     if(@newfiles) {
 	print "downloaded $#newfiles\n";
     }
 
- @newfiles1 = getdatafiles("ftp://ftp.chc.ucsb.edu/pub/org/chc/products/CHIRPS-2.0/global_monthly/tifs/",qr/chirps-v2.0.$yrprevmon.$monprevmon.tif/);
+ @newfiles1 = getdatafiles("ftp://ftp.chc.ucsb.edu/products/CHIRPS/v2.0/global_monthly/tifs/",qr/chirps-v2.0.$yrprevmon.$monprevmon.tif/);
     if(@newfiles1) {
 	print "downloaded $#newfiles1\n";
     }
