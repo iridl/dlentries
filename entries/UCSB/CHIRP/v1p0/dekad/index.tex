@@ -68,9 +68,7 @@ systemtime (%d %b %Y) 12 strftime interp julian_day dekadGRID
 /standard_name (time) def
 name exch def
 
-T { (ftp://ftp.chc.ucsb.edu/pub/org/chc/products/CHIRP/dekads/CHIRP.%Y.%m[T].%d[dkd].tif) [T dup day2dom 5. add 10. div toi4 /name /dkd def]} remoteremoveextrausing
-%T { (ftp://chg-ftpout.geog.ucsb.edu/pub/org/chg/products/CHIRP/dekads/CHIRP.%Y.%m[T].%d[dkd].tif) [T dup day2dom 5. add 10. div toi4 /name /dkd def]} remoteremoveextrausing
-%T { (ftp://chg-ftpout.geog.ucsb.edu/pub/org/chg/products/CHIRP/dekads/CHIRP.%Y.%m[T].%d[dkd].tif) [T dup 0 3 onegridmodcounter 1 add /name /dkd def]} remoteremoveextrausing
+T { (ftp://ftp.chc.ucsb.edu/products/CHIRP/v2.0/dekads/CHIRP.%Y.%m[T].%d[dkd].tif) [T dup day2dom 5. add 10. div toi4 /name /dkd def]} remoteremoveextrausing
 name exch def
 
 T 
@@ -91,7 +89,7 @@ T
 /prcp {
  [X
     Y |
-    T] (ftp://ftp.chc.ucsb.edu/pub/org/chc/products/CHIRP/dekads/CHIRP.%Y.%m[T].%d[dkd].tif) [T dup
+    T] (ftp://ftp.chc.ucsb.edu/products/CHIRP/v2.0/dekads/CHIRP.%Y.%m[T].%d[dkd].tif) [T dup
         0 3 onegridmodcounter
         1 add
         /name /dkd def
